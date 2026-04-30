@@ -1,47 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/db";
 import { movers } from "@/db/schema";
-import { eq, like, or, sql } from "drizzle-orm";
 
-// GET /api/movers — list all movers, optional search/filter
-export async function GET(req: NextRequest) {
+// GET /api/movers — return all movers, frontend handles filtering
+export async function GET() {
   try {
-    const url = new URL(req.url);
-    const search = url.searchParams.get("search");
-    const status = url.searchParams.get("status");
-    const tier = url.searchParams.get("tier");
-    const zone = url.searchParams.get("zone");
-
-    let query = db.select().from(movers);
-
-    // Filters applied via where clauses
-    const conditions: any[] = [];
-    if (search) {
-      conditions.push(
-        or(
-          like(movers.name, `%${search}%`),
-          like(movers.phone, `%${search}%`)
-        )
-      );
-    }
-    if (status && status !== "all") {
-      conditions.push(eq(movers.status, status));
-    }
-    if (tier && tier !== "all") {
-      if (tier === "unranked") {
-        conditions.push(sql`${movers.tier} IS NULL`);
-      } else {
-        conditions.push(eq(movers.tier, tier));
-      }
-    }
-
-    const result = conditions.length > 0
-      ? await query.where(sql`${conditions.map(c => sql`(${c})`).reduce((a, b) => sql`${a} AND ${b}`)}`)
-      : await query;
-
+    const result = await db.select().from(movers);
     return NextResponse.json(result);
-  } catch (error) {
-    return NextResponse.json({ error: "Failed to fetch movers" }, { status: 500 });
+  } catch (error: any) {
+    console.error("GET /api/movers error:", error);
+    return NextResponse.json({ error: "Failed to fetch movers", detail: error?.message }, { status: 500 });
   }
 }
 
@@ -68,7 +36,8 @@ export async function POST(req: NextRequest) {
     }).returning();
 
     return NextResponse.json(result[0], { status: 201 });
-  } catch (error) {
-    return NextResponse.json({ error: "Failed to create mover" }, { status: 500 });
+  } catch (error: any) {
+    console.error("POST /api/movers error:", error);
+    return NextResponse.json({ error: "Failed to create mover", detail: error?.message }, { status: 500 });
   }
 }

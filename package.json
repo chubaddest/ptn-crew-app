@@ -13,7 +13,7 @@
     "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
-    "@libsql/client": "^0.6.0",
+    "@libsql/client": "^0.4.3",
     "bcryptjs": "^2.4.3",
     "drizzle-orm": "^0.30.0",
     "next": "^14.2.0",
