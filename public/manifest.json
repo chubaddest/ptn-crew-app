@@ -1,0 +1,21 @@
+{
+  "name": "PTN Crew Ops",
+  "short_name": "PTN Crew",
+  "description": "Protect The Nest — Crew Operations",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070d18",
+  "theme_color": "#d4a843",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
